@@ -14,9 +14,12 @@ function getOrThrow(id) {
   return ticket;
 }
 
-/** categoryId חייב להצביע על קטגוריה קיימת; אחרת 404. */
+/**
+ * categoryId נשמר כמחרוזת; categories.repository עובד עם מזהים מספריים,
+ * לכן ההשוואה נעשית אחרי המרה ל-Number. ערך לא מספרי → לא נמצאה קטגוריה.
+ */
 function assertCategoryExists(categoryId) {
-  if (!categoriesRepository.findById(categoryId)) {
+  if (!categoriesRepository.findById(Number(categoryId))) {
     throw new AppError(404, `Category ${categoryId} not found`);
   }
 }

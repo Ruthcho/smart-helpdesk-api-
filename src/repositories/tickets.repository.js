@@ -53,7 +53,8 @@ export function deleteById(id) {
  * (כלומר open או in_progress).
  */
 export function existsActiveByCategoryId(categoryId) {
+  const target = String(Number(categoryId));
   return tickets.some(
-    (ticket) => ticket.categoryId === categoryId && ticket.status !== 'resolved',
+    (ticket) => ticket.categoryId === target && ticket.status !== 'resolved',
   );
 }

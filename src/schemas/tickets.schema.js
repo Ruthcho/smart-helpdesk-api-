@@ -13,11 +13,10 @@ const descriptionField = z
   .trim()
   .min(10, 'description must be at least 10 characters');
 
-// categoryId — מזהה של קטגוריה קיימת (מספר שלם חיובי).
-const categoryIdField = z.coerce
-  .number({ message: 'categoryId must be a number' })
-  .int('categoryId must be an integer')
-  .positive('categoryId must be positive');
+// categoryId — מחרוזת לא ריקה; בדיקת קיום הקטגוריה נעשית ב-service.
+const categoryIdField = z
+  .string({ message: 'categoryId is required' })
+  .min(1, 'categoryId must not be empty');
 
 const priorityField = z.enum(TICKET_PRIORITIES, {
   message: `priority must be one of: ${TICKET_PRIORITIES.join(', ')}`,
